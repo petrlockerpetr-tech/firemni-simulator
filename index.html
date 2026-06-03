@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firemní simulátor přežití</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    text-align:center;
+    padding:30px;
+}
+
+.card{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+}
+
+button{
+    margin:10px;
+    padding:15px 25px;
+    font-size:18px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+}
+
+#vysledek{
+    margin-top:30px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+#lenost{
+    margin-top:15px;
+    font-size:22px;
+}
+
+#stat{
+    margin-top:15px;
+    color:#666;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h1>🏢 Firemní simulátor přežití</h1>
+
+<button onclick="pracovat()">Měl bych dnes pracovat?</button>
+<button onclick="nemoc()">Potřebuji neschopenku?</button>
+<button onclick="porada()">Jak dopadne porada?</button>
+
+<div id="vysledek"></div>
+<div id="lenost"></div>
+<div id="stat"></div>
+
+</div>
+
+<script>
+
+let pokusy = 0;
+
+function pracovat(){
+
+pokusy++;
+
+const odpovedi = [
+"✅ Ano, ale jen chvilku.",
+"❌ Ne.",
+"☕ Nejdřív kafe.",
+"📊 Otevři Excel a čekej na zázrak.",
+"💼 Tvař se pracovně.",
+"😴 Dnes jsi mentálně na dovolené.",
+"📧 Jeden e-mail stačí.",
+"🚀 Maximálně 17 minut práce.",
+"🍺 Zeptej se po pivu.",
+"📅 To je problém zítřejšího já."
+];
+
+const lenost = Math.floor(Math.random()*101);
+
+document.getElementById("vysledek").innerHTML =
+odpovedi[Math.floor(Math.random()*odpovedi.length)];
+
+document.getElementById("lenost").innerHTML =
+"📈 Úroveň lenosti: " + lenost + "%";
+
+document.getElementById("stat").innerHTML =
+"Počet pokusů o vyhnutí se práci: " + pokusy;
+
+}
+
+function nemoc(){
+
+const odpovedi = [
+"🤒 Ano. Pravděpodobně pracovní alergie.",
+"😷 Potřebuješ minimálně 3 dny odpočinku.",
+"💀 Stav kritický. Otevři Netflix.",
+"✅ Jsi zdravý. Bohužel.",
+"🛌 Doporučujeme gaučovou terapii."
+];
+
+document.getElementById("vysledek").innerHTML =
+odpovedi[Math.floor(Math.random()*odpovedi.length)];
+
+}
+
+function porada(){
+
+const odpovedi = [
+"🎯 Nic se nevyřeší.",
+"📈 Vzniknou 3 nové úkoly.",
+"☕ Bude se řešit něco úplně jiného.",
+"🧠 Padne věta 'pojďme si to odkomunikovat'.",
+"📋 Další porada bude naplánována kvůli této poradě.",
+"🚨 Někdo nasdílí špatnou obrazovku."
+];
+
+document.getElementById("vysledek").innerHTML =
+odpovedi[Math.floor(Math.random()*odpovedi.length)];
+
+}
+
+</script>
+
+</body>
+</html>
